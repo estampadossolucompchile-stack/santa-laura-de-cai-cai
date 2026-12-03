@@ -197,3 +197,29 @@ body>.masthead{position:sticky;top:0;z-index:30}
 #calendar-poster-original{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-size:.85rem;color:var(--club-blue)}
 @media(max-width:760px){#calendar-agenda .calendar-agenda-cards{grid-template-columns:minmax(0,1fr)}#calendar-agenda .calendar-activity{grid-template-columns:84px minmax(0,1fr);gap:12px;padding:12px}#calendar-agenda .calendar-activity-poster img{height:112px;max-height:112px}#calendar-agenda .calendar-activity-title{font-size:.88rem}#calendar-agenda .calendar-activity-meta{font-size:.75rem}#calendar-agenda .calendar-activity-date{height:88px}#calendar-poster-viewer{padding:10px}#calendar-poster-full{height:70dvh}.calendar-poster-toolbar h3{font-size:.9rem}}
 @media(max-width:360px){#calendar-agenda .calendar-activity{grid-template-columns:70px minmax(0,1fr);gap:10px;padding:10px}#calendar-agenda .calendar-activity-poster img{height:100px;max-height:100px}}
+
+/* Escudos compartidos por todos los encuentros del fixture. */
+.club-badge{display:inline-grid;place-items:center;flex:none;width:42px;height:42px;vertical-align:middle}
+.club-badge img{display:block;width:100%!important;height:100%!important;max-width:100%;object-fit:contain;background:transparent}
+.club-badge-initials{display:grid;place-items:center;width:36px;height:36px;border:1px solid #c9d7ee;border-radius:50%;background:#edf3ff;color:#234a8e;font-size:.7rem;font-weight:800}
+#fixture-rounds ul{list-style:none;padding:0;margin:12px 0 0}
+#fixture-rounds .fixture-match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;border-top:1px solid var(--club-border);padding:12px 0}
+.fixture-club{display:flex;align-items:center;gap:8px;min-width:0;line-height:1.3}
+.fixture-club>span:last-child{overflow-wrap:anywhere}
+#fixture-rounds .fixture-club{flex-direction:column;text-align:center;font-size:.75rem}
+.fixture-match-vs{font-size:.7rem;font-weight:750;color:var(--club-muted);align-self:center}
+#fixture-rounds .fixture-match-status{grid-column:1/-1;text-align:center;font-size:.65rem;margin:0;color:var(--club-muted)}
+.fixture-upcoming-clubs{display:flex;align-items:center;gap:16px;justify-content:center;flex:1;min-width:0}
+.fixture-upcoming-clubs .fixture-club{font-size:.92rem;font-weight:700}
+.fixture-upcoming-clubs .fixture-match-vs{color:#b4c7e8}
+.fixture-upcoming .club-badge-initials{background:#ffffff12;color:#e0eaff;border-color:#ffffff50}
+.fixture-upcoming .club-badge{width:48px;height:48px}
+.fixture-teams .club-badge{width:46px;height:46px}
+#club-badge-editor label{display:grid;gap:6px;margin:12px 0}
+#club-badge-editor .club-badge-current{display:flex;align-items:center;gap:16px;padding:12px;background:#fff;border:1px solid var(--club-border);border-radius:10px;font-size:.85rem}
+#club-badge-current{width:70px;height:70px}
+#club-badge-editor .upload-preview{display:block;width:100px;height:100px;object-fit:contain}
+#club-badge-editor .upload-preview[hidden]{display:none}
+#club-badge-restore{background:#fff!important;color:var(--club-blue)!important;border:1px solid #b8cceb!important}
+@media(min-width:1000px){#fixture-rounds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.fixture-upcoming-clubs{gap:12px;width:100%;justify-content:space-between}.fixture-upcoming-clubs .fixture-club{font-size:.85rem;flex:1}.fixture-upcoming-clubs .club-badge{width:42px;height:42px}.fixture-upcoming-clubs .fixture-club:last-child{justify-content:flex-end}.fixture-teams .club-badge{width:42px;height:42px}#club-badge-editor button{width:100%}}
