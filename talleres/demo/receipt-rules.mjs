@@ -1,0 +1,1 @@
+import {purposes,validateDecisions} from "./consent-rules.mjs";export function makeDemoReceipt(values,folio,date){const error=validateDecisions(values);if(error)throw new Error(error);return Object.freeze({folio,date,simulation:true,decisions:Object.freeze(purposes.map((purpose,i)=>Object.freeze({purpose,decision:values[i]})))});}
