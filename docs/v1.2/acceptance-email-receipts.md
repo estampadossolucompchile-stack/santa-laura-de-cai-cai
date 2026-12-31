@@ -1,0 +1,3 @@
+# Pruebas pendientes — correos y recibos
+
+Usar proveedor sandbox y cuentas ficticias. Verificar bienvenida única, aviso de login real sin duplicar renovación, aprobación por rol con alcance correcto, recibo generado solo tras transacción confirmada, dos destinatarios autorizados con envíos separados, reintento idempotente, error de proveedor sin pérdida de recibo, descarga autenticada, rechazo de acceso cruzado, PDF cifrado y contraseña fuera del correo, historial de revocación sin alterar original. Verificar que asuntos y logs no contengan datos de menores. Registrar evidencia y SHA. No activar envío real ni migrar datos antes de aprobación.
