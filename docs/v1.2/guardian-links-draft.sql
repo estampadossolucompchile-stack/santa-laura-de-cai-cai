@@ -24,7 +24,7 @@ create policy guardian_own_verified_links on public.sl_guardian_links for select
  select 1 from public.sl_role_requests r where r.id=role_request_id and r.user_id=guardian_id and r.requested_role='apoderado' and r.status='approved'
  ));
 create policy guardian_own_children on public.sl_workshop_children for select to authenticated using (
- active and exists(select 1 from public.sl_guardian_links l where l.child_id=id and l.guardian_id=(select auth.uid()) and l.revoked_at is null)
+ active and exists(select 1 from public.sl_guardian_links l where l.child_id=sl_workshop_children.id and l.guardian_id=(select auth.uid()) and l.revoked_at is null)
 );
 -- No client writes. Administrative verification service and immutable audit
 -- must be implemented before use. No names or records imported by this script.
