@@ -1,0 +1,2 @@
+const transitions=Object.freeze({none:{request:"pending"},pending:{approve:"approved",reject:"rejected"},approved:{revoke:"revoked"},rejected:{request:"pending"},revoked:{request:"pending"}});
+export function nextRoleStatus(status,action,actor){if(actor!==(action==="request"?"user":"admin"))return null;return Object.hasOwn(transitions,status)&&Object.hasOwn(transitions[status],action)?transitions[status][action]:null;}
