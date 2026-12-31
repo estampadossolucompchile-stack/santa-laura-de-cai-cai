@@ -1,0 +1,1 @@
+import test from "node:test";import assert from "node:assert/strict";import {sampleNotices} from "../../talleres/demo/notification-rules.mjs";test("obligatorio siempre presente",()=>{for(const news of [true,false])for(const events of [true,false]){const n=sampleNotices({news,events});assert.equal(n.length,1+Number(news)+Number(events));assert.match(n[0],/obligatorio/);}});
