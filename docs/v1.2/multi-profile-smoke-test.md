@@ -1,0 +1,2 @@
+# Pruebas manuales pendientes
+Abrir profiles.html. Solicitar Apoderado Cadetes: debe quedar pendiente y no aparecer en selector. Repetir: debe bloquear duplicado. Aprobar en revisión simulada: aparece nuevo perfil con alcance Cadetes. Solicitar de nuevo: bloquear. Revocar Jugadora: conserva demás perfiles. Recargar: restablece datos ficticios. No equivale a autorización administrativa real; controles de revisión se muestran en la misma pantalla exclusivamente para demostración. Verificar navegador y consola antes de entregar.
