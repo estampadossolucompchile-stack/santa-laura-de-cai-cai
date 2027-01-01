@@ -1,0 +1,10 @@
+create table public.sl_workshop_sessions(id uuid primary key default gen_random_uuid(),starts_at timestamptz not null,ends_at timestamptz not null,title text not null,check(ends_at>starts_at));
+create table public.sl_workshop_attendance(session_id uuid references public.sl_workshop_sessions(id),child_id uuid references public.sl_workshop_children(id),status text not null check(status in ('present','absent','excused')),primary key(session_id,child_id));
+create table public.sl_workshop_assessments(id uuid primary key default gen_random_uuid(),session_id uuid not null references public.sl_workshop_sessions(id),child_id uuid not null references public.sl_workshop_children(id),indicator text not null,rating text not null check(rating in ('1','2','3','NE')),unique(session_id,child_id,indicator));
+alter table public.sl_workshop_sessions enable row level security;
+alter table public.sl_workshop_attendance enable row level security;
+alter table public.sl_workshop_assessments enable row level security;
+revoke all on public.sl_workshop_sessions,public.sl_workshop_attendance,public.sl_workshop_assessments from public,anon,authenticated;
+grant select on public.sl_workshop_attendance,public.sl_workshop_assessments to authenticated;
+create policy own_attendance on public.sl_workshop_attendance for select to authenticated using(exists(select 1 from public.sl_workshop_children c where c.id=child_id));
+create policy own_assessments on public.sl_workshop_assessments for select to authenticated using(exists(select 1 from public.sl_workshop_children c where c.id=child_id));
