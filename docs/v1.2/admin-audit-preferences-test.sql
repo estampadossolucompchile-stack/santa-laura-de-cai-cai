@@ -1,0 +1,13 @@
+create schema if not exists sl_private;
+revoke all on schema sl_private from public,anon,authenticated;
+create table sl_private.administrators(user_id uuid primary key references auth.users(id), active boolean not null default true);
+alter table sl_private.administrators enable row level security;
+revoke all on sl_private.administrators from public,anon,authenticated;
+create table public.sl_role_review_log(id uuid primary key default gen_random_uuid(),request_id uuid not null references public.sl_role_requests(id),actor_id uuid not null references auth.users(id),old_status text not null,new_status text not null,created_at timestamptz not null default now());
+alter table public.sl_role_review_log enable row level security;
+revoke all on public.sl_role_review_log from public,anon,authenticated;
+create table public.sl_notification_preferences(user_id uuid primary key references auth.users(id),news boolean not null default false,events boolean not null default false);
+alter table public.sl_notification_preferences enable row level security;
+revoke all on public.sl_notification_preferences from public,anon,authenticated;
+grant select,insert,update on public.sl_notification_preferences to authenticated;
+create policy own_preferences on public.sl_notification_preferences for all to authenticated using(user_id=(select auth.uid())) with check(user_id=(select auth.uid()));
