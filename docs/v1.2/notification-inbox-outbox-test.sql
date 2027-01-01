@@ -1,0 +1,10 @@
+create table public.sl_notifications(id uuid primary key default gen_random_uuid(),user_id uuid not null references auth.users(id),event_key text not null,category text not null check(category in ('mandatory','news','events')),title text not null,created_at timestamptz not null default now(),read_at timestamptz,unique(user_id,event_key));
+alter table public.sl_notifications enable row level security;
+revoke all on public.sl_notifications from public,anon,authenticated;
+grant select on public.sl_notifications to authenticated;
+grant update(read_at) on public.sl_notifications to authenticated;
+create policy own_notifications_read on public.sl_notifications for select to authenticated using(user_id=(select auth.uid()));
+create policy own_notifications_mark on public.sl_notifications for update to authenticated using(user_id=(select auth.uid())) with check(user_id=(select auth.uid()));
+create table sl_private.email_outbox(id uuid primary key default gen_random_uuid(),user_id uuid not null references auth.users(id),event_key text not null,template_key text not null,status text not null default 'pending' check(status in ('pending','sent','failed')),created_at timestamptz not null default now(),unique(user_id,event_key));
+alter table sl_private.email_outbox enable row level security;
+revoke all on sl_private.email_outbox from public,anon,authenticated;
