@@ -1,0 +1,18 @@
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const db=createClient('https://bzjxeoglxtjubvzfonvi.supabase.co','sb_publishable_LcGrjt_6tMPU0JsRXztw8g_ca-dD65x');
+const $=id=>document.getElementById(id);
+const status=s=>$('status').textContent=s;
+const unwrap=({data,error})=>{if(error)throw error;return data};
+const rpc=async(n,p={})=>unwrap(await db.rpc(n,p));
+const run=fn=>async()=>{try{await fn()}catch(e){status(e.message||'Operación fallida')}};
+const bind=(id,fn)=>$(id).onclick=run(fn);
+function list(id,items,render){$(id).replaceChildren();for(const item of items){const li=document.createElement('li');render(li,item);$(id).append(li)}}
+function button(li,label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=run(fn);li.append(' ',b)}
+async function refresh(){const session=unwrap(await db.auth.getSession()).session;$('login').hidden=!!session;$('logout').hidden=!session;$('guardian').hidden=!session;$('admin').hidden=true;$('share').replaceChildren();if(!session){status('Inicia sesión para probar');return}status('Sesión TEST activa');const children=unwrap(await db.from('sl_workshop_children').select('id,display_name'));list('children',children,(li,c)=>li.textContent=c.display_name);const result=await db.rpc('sl_admin_workshop_queue');if(result.error){if(result.error.code!=='42501')status(result.error.message);return}const q=result.data;$('admin').hidden=false;list('roster',q.children,(li,c)=>{li.textContent=c.name;button(li,'Invitar',async()=>{const token=await rpc('sl_create_invitation',{p_child:c.id});const url=new URL(location.pathname,location.origin);url.hash='invite='+token;const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent('Invitación de prueba Santa Laura: '+url.href);a.textContent='Compartir invitación TEST por WhatsApp';a.target='_blank';a.rel='noopener noreferrer';$('share').replaceChildren(a);status('Invitación de prueba generada')})});list('requests',q.requests,(li,r)=>{li.textContent=r.user_id;for(const s of ['approved','rejected'])button(li,s==='approved'?'Aprobar':'Rechazar',async()=>{await rpc('sl_review_role',{p_id:r.id,p_status:s});await refresh()})});list('claims',q.claims,(li,c)=>{li.textContent=c.user_id+' / '+c.child_id;button(li,'Aprobar vínculo',async()=>{await rpc('sl_approve_guardian_claim',{p_claim:c.id});await refresh()})})}
+const hash=new URLSearchParams(location.hash.slice(1));if(hash.has('invite')){$('token').value=hash.get('invite');sessionStorage.setItem('sl_test_invite',$('token').value);history.replaceState(null,'',location.pathname)}else $('token').value=sessionStorage.getItem('sl_test_invite')||'';
+bind('login',async()=>unwrap(await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}})));
+bind('logout',async()=>{unwrap(await db.auth.signOut());sessionStorage.removeItem('sl_test_invite');$('token').value='';await refresh()});
+bind('request',async()=>{const user=unwrap(await db.auth.getUser()).user;unwrap(await db.from('sl_role_requests').insert({user_id:user.id,requested_role:'apoderado'}));status('Solicitud enviada')});
+bind('claim',async()=>{await rpc('sl_claim_invitation',{p_token:$('token').value.trim()});$('token').value='';sessionStorage.removeItem('sl_test_invite');status('Invitación recibida; pendiente de aprobación')});
+bind('create',async()=>{await rpc('sl_create_workshop_child',{p_name:$('name').value});$('name').value='';await refresh()});
+bind('refresh',refresh);await run(refresh)();
