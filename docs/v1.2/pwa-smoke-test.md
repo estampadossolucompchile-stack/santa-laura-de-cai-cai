@@ -1,0 +1,2 @@
+# PWA — pruebas pendientes
+HTTPS, manifiesto y escudo accesibles; comprobar scope /talleres/demo/, registro SW, consola, instalación Android y alternativa menú iOS. Confirmar que el botón solo aparece cuando existe beforeinstallprompt, cancelación no bloquea uso, appinstalled actualiza estado. Consultar permiso sin solicitarlo; no crear suscripciones ni enviar push. Confirmar ausencia de caché creada por SW y que el sitio principal queda fuera del scope. Iconos PNG compatibles pendientes. No declarar instalación verificada sin dispositivo o navegador real.
