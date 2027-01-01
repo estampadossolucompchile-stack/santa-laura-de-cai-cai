@@ -1,0 +1,3 @@
+create table public.sl_guardian_invitations(id uuid primary key default gen_random_uuid(),child_id uuid not null references public.sl_workshop_children(id),created_by uuid not null references auth.users(id),token_hash text not null unique,expires_at timestamptz not null,redeemed_at timestamptz,revoked_at timestamptz,created_at timestamptz not null default now(),check(expires_at>created_at));
+alter table public.sl_guardian_invitations enable row level security;
+revoke all on public.sl_guardian_invitations from public,anon,authenticated;
