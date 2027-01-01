@@ -1,0 +1,5 @@
+import test from "node:test";import assert from "node:assert/strict";import {requestProfile,reviewProfile} from "../../talleres/demo/profile-requests.mjs";import {selectProfile} from "../../talleres/demo/profile-selector.mjs";
+const grants=[{id:"1",role:"Socio",scope:"Club",status:"approved"}];
+test("bloquea duplicados y cargos no solicitables",()=>{assert.equal(requestProfile(grants,"Socio","Club","2"),null);assert.equal(requestProfile(grants,"Directivo","Club","2"),null);});
+test("solicitud pendiente no concede acceso",()=>{const p=requestProfile(grants,"Apoderado","Taller infantil","2");assert.equal(p.status,"pending");assert.equal(selectProfile([...grants,p],"2"),null);});
+test("solo administrador revisa y conserva otros perfiles",()=>{const all=[...grants,requestProfile(grants,"Apoderado","Taller infantil","2")];assert.equal(reviewProfile(all,"2","approve","user"),null);const approved=reviewProfile(all,"2","approve","admin");assert.equal(selectProfile(approved,"2").role,"Apoderado");assert.equal(selectProfile(approved,"1").role,"Socio");});
