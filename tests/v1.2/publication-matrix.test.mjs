@@ -1,0 +1,3 @@
+import test from "node:test";import assert from "node:assert/strict";import {canPublishDemo} from "../../talleres/demo/publication-rules.mjs";
+test("matriz de permisos por canal",()=>{for(const channel of ["website","facebook","instagram"])for(let mask=0;mask<32;mask++){const [verified,active,capture,permission,objection]=Array.from({length:5},(_,i)=>Boolean(mask&(1<<i)));assert.equal(canPublishDemo([{verified,active,capture,[channel]:permission,objection}],channel),verified&&active&&capture&&permission&&!objection);}});
+test("rechaza canal desconocido",()=>assert.equal(canPublishDemo([{verified:true,active:true,capture:true,other:true,objection:false}],"other"),false));
