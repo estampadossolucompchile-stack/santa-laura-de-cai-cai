@@ -1,0 +1,19 @@
+name: Santa Laura v1.2 checks
+on:
+  push:
+    branches: [feature/santa-laura-v1.2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: sh tests/v1.2/run-tests.sh
+      - run: find talleres/demo -name '*.mjs' -exec node --check {} \;
+      - run: node --check talleres/demo/sw.js
