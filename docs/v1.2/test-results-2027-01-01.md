@@ -1,0 +1,2 @@
+# 1 enero 2027
+Node v22.16.0, node --test rules.test.mjs: 9 pruebas, 9 aprobadas, 0 fallidas. Código de cuatro módulos recuperado por conector y transcrito a un archivo local combinado; pruebas equivalentes transcritas. No se ejecutó la suite directamente desde un clon: git clone falló por DNS de github.com. No acredita resolución de imports, navegador, OAuth, RLS ni backend. Pendiente ejecutar suite original y preview móvil. No se modificó producción.
