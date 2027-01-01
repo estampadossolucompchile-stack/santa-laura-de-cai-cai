@@ -1,0 +1,2 @@
+# Santa Laura TEST — 2027-01-01
+Proyecto aislado bzjxeoglxtjubvzfonvi. Migraciones roles_test, guardian_links_test, consent_test aplicadas desde los borradores correspondientes. list_tables confirmó cinco tablas, todas RLS habilitada y cero filas. No se aplicó role-review-draft porque depende del administrador legado inexistente en TEST. Pendiente autorización administrativa propia, pruebas negativas con usuarios ficticios, OAuth y frontend. Producción no modificada.
