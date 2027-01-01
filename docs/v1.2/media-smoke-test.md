@@ -1,0 +1,2 @@
+# Prueba manual pendiente
+Solicitar, aprobar y vincular perfil ficticio. Completar decisiones con captura y web afirmativas, Facebook e Instagram negativas. Cambiar a administrador, comprobar web compatible y otros canales bloqueados. Marcar menor desconocido u objeción: bloquear. Revocar perfil: bloquear. No subir imágenes ni publicar; el resultado solo representa reglas de demo. La revisión humana, autorización al momento de captura y publicación, almacenamiento privado y anonimización efectiva requieren backend y revisión independiente.
