@@ -1,0 +1,1 @@
+export function canPublishDemo(children,channel){if(!["website","facebook","instagram"].includes(channel)||!Array.isArray(children)||children.length===0)return false;return children.every(c=>c&&c.verified===true&&c.active===true&&c.capture===true&&c[channel]===true&&c.objection===false);}
