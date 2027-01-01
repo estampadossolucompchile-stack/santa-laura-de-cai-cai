@@ -1,0 +1,2 @@
+const status=document.getElementById("pwa-status");
+if(!window.isSecureContext||!("serviceWorker" in navigator)){if(status)status.textContent="Instalación no disponible en este navegador.";}else{try{const registration=await navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"});if(status)status.textContent="Componente PWA registrado. Instalación depende del navegador."; }catch{if(status)status.textContent="No se pudo registrar la PWA. La demostración sigue disponible.";}}
