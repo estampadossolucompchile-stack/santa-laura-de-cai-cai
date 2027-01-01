@@ -1,0 +1,2 @@
+const mandatory={Socio:["Asambleas y citaciones"],Jugadora:["Cambios de entrenamiento y partido"],Apoderado:["Cambios de sesiones","Autorizaciones"],Directivo:["Solicitudes administrativas"]};
+export function profileNotices(profile,prefs={}){if(!profile||!Object.hasOwn(mandatory,profile.role))return [];return [...mandatory[profile.role].map(label=>({label,mandatory:true})),...["news","events"].filter(k=>prefs[k]===true).map(k=>({label:k==="news"?"Vida del club":"Actividades sociales",mandatory:false}))];}
